@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171d3d">
+  <title>Proyectos | Panel de administración</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo home-page">
+  <main id="home-shell" class="panel home-panel library-panel" hidden>
+    <header class="library-header">
+      <a class="library-brand" href="./index.html" aria-label="Inicio del panel de proyectos">
+        <span class="library-brand-icon" aria-hidden="true">P</span>
+        <span>Portafolio<span class="brand-light"> / Panel</span></span>
+      </a>
+      <div class="account-area">
+        <span id="welcome-user" class="welcome-user"></span>
+        <button id="logout" class="boton-secundario" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="library-content" aria-labelledby="page-title">
+      <div class="home-intro library-intro">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1 id="page-title" class="home-title">Proyectos del Home</h1>
+          <p class="home-description">Administra los proyectos que aparecen en tu portafolio.</p>
+        </div>
+        <button id="new-project" class="boton" type="button">＋ Agregar proyecto</button>
+      </div>
+
+      <p id="project-message" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+      <section class="library-stats" aria-label="Resumen de proyectos">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">▤</span>
+          <div><p>Proyectos</p><strong id="stat-projects">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">⌘</span>
+          <div><p>Tecnologías utilizadas</p><strong id="stat-technologies">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">↗</span>
+          <div><p>Con repositorio</p><strong id="stat-repositories">0</strong></div>
+        </article>
+      </section>
+
+      <section id="project-editor" class="editor" aria-labelledby="editor-title" hidden>
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">PORTAFOLIO</p>
+            <h2 id="editor-title">Agregar proyecto</h2>
+          </div>
+          <button id="dismiss-editor" class="icon-button" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+        <form id="project-form" class="project-form">
+          <div class="project-fields">
+            <div class="campo">
+              <label for="project-title">Título *</label>
+              <input id="project-title" name="title" maxlength="120" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="project-repository">URL del repositorio</label>
+              <input id="project-repository" name="repository" type="url" maxlength="500"
+                placeholder="https://github.com/usuario/proyecto">
+            </div>
+            <div class="campo field-full">
+              <label for="project-description">Descripción *</label>
+              <textarea id="project-description" name="description" rows="4" maxlength="2000" required></textarea>
+            </div>
+            <div class="campo">
+              <label for="project-technologies">Tecnologías</label>
+              <textarea id="project-technologies" name="technologies" rows="3"
+                placeholder="Una por línea o separadas por coma"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="save-project" class="boton" type="submit">Guardar proyecto</button>
+            <button id="cancel-edit" class="boton-secundario" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <h2 id="catalog-title">Mis proyectos</h2>
+            <p id="project-count" class="project-count">0 proyectos</p>
+          </div>
+          <div class="catalog-filters">
+            <label class="sr-only" for="project-search">Buscar proyectos</label>
+            <input id="project-search" type="search" placeholder="Buscar por título, descripción o tecnología">
+          </div>
+        </div>
+
+        <div id="project-list" class="project-list"></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">▤</span>
+          <h3 id="empty-title">Aún no tienes proyectos</h3>
+          <p id="empty-description">Agrega el primer proyecto para mostrarlo en tu portafolio.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <p id="auth-status" class="auth-status" role="status">Validando sesión...</p>
+
+  <script type="module" src="./scripts/index.js"></script>
+</body>
+</html>
