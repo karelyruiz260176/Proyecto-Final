@@ -13,6 +13,7 @@ const listaProyectos = document.getElementById("project-list");
 const mensaje = document.getElementById("project-message");
 let proyectos = [];
 let idEditando = null;
+let imagenesEditando = [];
 
 if (!getToken()) {
     window.location.replace("./login.html");
@@ -164,6 +165,7 @@ function crearEnlace(valor, texto) {
 function abrirFormulario(proyecto) {
     formulario.reset();
     idEditando = proyecto ? (proyecto._id || proyecto.id) : null;
+    imagenesEditando = proyecto && Array.isArray(proyecto.images) ? proyecto.images : [];
     document.getElementById("editor-title").textContent =
         proyecto ? "Editar proyecto" : "Agregar proyecto";
     document.getElementById("save-project").textContent =
@@ -196,16 +198,12 @@ function cerrarFormulario() {
     document.getElementById("project-editor").hidden = true;
     formulario.reset();
     idEditando = null;
+    imagenesEditando = [];
 }
 
 async function guardarProyecto(evento) {
     evento.preventDefault();
     const estabaEditando = Boolean(idEditando);
-    const userId = usuario && (usuario.id || usuario._id);
-    if (!estabaEditando && !userId) {
-        mostrarMensaje("No se encontró el identificador de tu cuenta. Inicia sesión nuevamente.", "error");
-        return;
-    }
 
     const datos = new FormData(formulario);
     const title = datos.get("title").trim();
@@ -215,19 +213,14 @@ async function guardarProyecto(evento) {
         mostrarMensaje("El título y la descripción son obligatorios.", "error");
         return;
     }
-    if (repository && !esUrlWeb(repository)) {
-        mostrarMensaje("La URL del repositorio debe comenzar con http:// o https://.", "error");
-        return;
-    }
-
     const proyecto = {
         title,
         description,
         technologies: dividirLista(datos.get("technologies"), /[,\r\n]+/),
-        repository
+        repository,
+        images: estabaEditando ? imagenesEditando : []
     };
     if (!proyecto.repository) delete proyecto.repository;
-    if (!idEditando) proyecto.userId = userId;
 
     const botonGuardar = document.getElementById("save-project");
     botonGuardar.disabled = true;
@@ -277,15 +270,6 @@ function dividirLista(valor, separador) {
         .split(separador)
         .map((elemento) => elemento.trim())
         .filter(Boolean);
-}
-
-function esUrlWeb(valor) {
-    try {
-        const url = new URL(valor);
-        return url.protocol === "http:" || url.protocol === "https:";
-    } catch {
-        return false;
-    }
 }
 
 function mostrarMensaje(texto, tipo) {
