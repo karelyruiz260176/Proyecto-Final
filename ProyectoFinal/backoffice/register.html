@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Register</title>
+</head>
+
+<body class="fondo">
+  <main class="centro">
+    <section class="caja">
+      <header class="arriba">
+        <h1 class="titulo">Crear Cuenta</h1>
+        <p class="subtitulo">Regístrate en el Backoffice</p>
+      </header>
+
+      <form class="forma" id="register">
+        <div class="campo">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" autocomplete="name" minlength="3"
+            required>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" placeholder="@correo.com" autocomplete="email" required>
+        </div>
+
+        <div class="campo">
+          <label for="itsonId">ID ITSON</label>
+          <input type="text" id="itsonId" name="itsonId" minlength="4" required>
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"
+            minlength="6" required>
+        </div>
+
+        <div class="campo">
+          <label for="confirmPassword">Confirmar contraseña</label>
+          <input type="password" id="confirmPassword" name="confirmPassword"
+            autocomplete="new-password" minlength="6" required>
+        </div>
+
+        <button type="submit" class="boton">Registrarse</button>
+        <p id="register-message" class="mensaje" hidden></p>
+      </form>
+
+      <nav class="pie">
+        <p>¿Ya tienes una cuenta registrada? <a class="enlace" href="login.html">Inicia sesión</a></p>
+      </nav>
+    </section>
+  </main>
+  <script type="module" src="./scripts/register.js"></script>
+</body>
+</html>

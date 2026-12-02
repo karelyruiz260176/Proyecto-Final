@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171d3d">
+  <title>Biblioteca | Panel de administración</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo home-page">
+  <main id="home-shell" class="panel home-panel library-panel" hidden>
+    <header class="library-header">
+      <a class="library-brand" href="./index.html" aria-label="Inicio de Biblioteca">
+        <span class="library-brand-icon" aria-hidden="true">B</span>
+        <span>Biblioteca<span class="brand-light"> / Panel</span></span>
+      </a>
+      <div class="account-area">
+        <span id="welcome-user" class="welcome-user"></span>
+        <button id="logout" class="boton-secundario" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="library-content" aria-labelledby="page-title">
+      <div class="home-intro library-intro">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1 id="page-title" class="home-title">Catálogo de biblioteca</h1>
+          <p class="home-description">Organiza tus libros y mantén el control de los préstamos.</p>
+        </div>
+        <button id="new-book" class="boton" type="button">＋ Agregar libro</button>
+      </div>
+
+      <p id="library-message" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+      <section class="library-stats" aria-label="Resumen de la biblioteca">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">▤</span>
+          <div><p>Títulos en catálogo</p><strong id="stat-titles">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">✓</span>
+          <div><p>Ejemplares disponibles</p><strong id="stat-available">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">↗</span>
+          <div><p>Préstamos activos</p><strong id="stat-loans">0</strong></div>
+        </article>
+      </section>
+
+      <section id="book-editor" class="editor" aria-labelledby="editor-title" hidden>
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">CATÁLOGO</p>
+            <h2 id="editor-title">Agregar libro</h2>
+          </div>
+          <button id="dismiss-editor" class="icon-button" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+        <form id="book-form" class="book-form">
+          <div class="book-fields">
+            <div class="campo">
+              <label for="book-title">Título *</label>
+              <input id="book-title" name="title" maxlength="120" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="book-author">Autor *</label>
+              <input id="book-author" name="author" maxlength="100" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="book-category">Género o categoría *</label>
+              <input id="book-category" name="category" maxlength="60" placeholder="Novela, ciencia, historia..." required>
+            </div>
+            <div class="campo">
+              <label for="book-year">Año de publicación</label>
+              <input id="book-year" name="year" type="number" min="0" max="2100" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="book-copies">Número de ejemplares *</label>
+              <input id="book-copies" name="copies" type="number" min="1" max="9999" value="1" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="save-book" class="boton" type="submit">Guardar libro</button>
+            <button id="cancel-edit" class="boton-secundario" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <h2 id="catalog-title">Libros</h2>
+            <p id="book-count" class="project-count">0 títulos</p>
+          </div>
+          <div class="catalog-filters">
+            <label class="sr-only" for="book-search">Buscar libros</label>
+            <input id="book-search" type="search" placeholder="Buscar título o autor">
+            <label class="sr-only" for="category-filter">Filtrar por género</label>
+            <select id="category-filter">
+              <option value="">Todos los géneros</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="book-list" class="book-list"></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">▤</span>
+          <h3 id="empty-title">Tu catálogo está vacío</h3>
+          <p id="empty-description">Agrega el primer libro para comenzar a organizar tu biblioteca.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <p id="auth-status" class="auth-status" role="status">Validando sesión...</p>
+
+  <dialog id="loan-dialog" class="loan-dialog" aria-labelledby="loan-title">
+    <form id="loan-form">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">PRÉSTAMO</p>
+          <h2 id="loan-title">Registrar préstamo</h2>
+          <p id="loan-book-title" class="loan-book-title"></p>
+        </div>
+        <button id="dismiss-loan" class="icon-button" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div class="campo">
+        <label for="borrower">Nombre de quien recibe *</label>
+        <input id="borrower" name="borrower" maxlength="100" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="due-date">Fecha de devolución *</label>
+        <input id="due-date" name="dueDate" type="date" required>
+      </div>
+      <div class="form-actions">
+        <button class="boton" type="submit">Confirmar préstamo</button>
+        <button id="cancel-loan" class="boton-secundario" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./scripts/index.js"></script>
+</body>
+</html>
