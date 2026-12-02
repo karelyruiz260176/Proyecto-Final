@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2149">
+  <meta name="description" content="Portafolio personal y proyectos de desarrollo de software.">
+  <title>Portafolio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="portfolio-page">
+  <header class="portfolio-header">
+    <a class="library-brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="library-brand-icon" aria-hidden="true">P</span>
+      <span id="brand-name">Portafolio</span>
+    </a>
+    <nav class="portfolio-nav" aria-label="Navegación principal">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="portfolio-panel">
+    <section id="inicio" class="intro-panel">
+      <p class="eyebrow">PORTAFOLIO PERSONAL</p>
+      <h1>Mi portafolio</h1>
+      <p>Un espacio para conocer algunos de mis proyectos de desarrollo.</p>
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+    </section>
+
+    <section id="sobre-mi" class="content-panel">
+      <h2>Sobre mí</h2>
+      <p>Actualmente tengo 21 años y soy estudiante de Universidad en Ing. Software y me interesa el desarrollo de paginas web (HTML, CSS, JavaScript).</p>
+      <p>Los proyectos de esta página se cargan desde mi catálogo público.</p>
+    </section>
+
+    <section id="proyectos" class="content-panel">
+      <h2>Proyectos</h2>
+      <p id="project-status" role="status" aria-live="polite">Cargando proyectos...</p>
+      <div id="project-list"></div>
+      <button id="retry-projects" class="boton-secundario" type="button" hidden>Intentar de nuevo</button>
+    </section>
+
+    <section id="contacto" class="content-panel">
+      <h2>Contacto</h2>
+      <p>Puedes encontrarme aquí:</p>
+      <ul class="contact-list">
+        <li><a href="mailto:karely.ruiz260176@potros.itson.edu.mx">karely.ruiz260176@potros.itson.edu.mx</a></li>
+        <li><a href="mailto:karely_alicia_@hotmail.com">karely_alicia_@hotmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="portfolio-footer">
+    <p>Portafolio de <span id="footer-name">Karely Alicia Ruiz Córdova</span></p>
+  </footer>
+</body>
+</html>
